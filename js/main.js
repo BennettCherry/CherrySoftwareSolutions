@@ -51,16 +51,41 @@
     sections.forEach((section) => sectionObserver.observe(section));
   }
 
-  // Contact form isn't wired to a backend yet — tell the visitor instead of silently doing nothing
+  // Contact form: submit to Formspree in the background and show the result inline
   const form = document.querySelector(".contact-form");
   const status = form && form.querySelector(".form-status");
+  const button = form && form.querySelector('button[type="submit"]');
 
-  if (form && status) {
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      status.textContent =
-        "Thanks! Our contact form isn't live yet — please email us at info@cherrysoftwaresolutions.com.";
+  if (form && status && button) {
+    const showStatus = (message, isError) => {
+      status.textContent = message;
+      status.classList.toggle("error", isError);
       status.hidden = false;
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      button.textContent = "Sending…";
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+        });
+        if (!response.ok) throw new Error("Request failed: " + response.status);
+        form.reset();
+        showStatus("Thanks, your message has been sent. We'll be in touch soon.", false);
+      } catch (error) {
+        showStatus(
+          "Sorry, something went wrong. Please email us directly at info@cherrysoftwaresolutions.com.",
+          true
+        );
+      } finally {
+        button.disabled = false;
+        button.textContent = "Send Message";
+      }
     });
   }
 })();
