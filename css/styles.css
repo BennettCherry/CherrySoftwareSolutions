@@ -475,9 +475,6 @@ a:focus-visible,
   opacity: 0;
 }
 
-.form-status { text-align: center; font-size: 0.92rem; color: var(--leaf); }
-.form-status.error { color: var(--cherry-deep); }
-
 .form-note {
   text-align: center;
   font-size: 0.8rem;
@@ -489,10 +486,15 @@ a:focus-visible,
 .form-status {
   text-align: center;
   font-size: 0.92rem;
-  color: var(--cherry-deep);
-  background: var(--blush);
+  color: var(--leaf);
+  background: #EEF6EF;
   border-radius: 10px;
   padding: 0.75rem 1rem;
+}
+
+.form-status.error {
+  color: var(--cherry-deep);
+  background: var(--blush);
 }
 
 .form-status[hidden] { display: none; }
